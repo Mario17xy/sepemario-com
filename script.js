@@ -247,7 +247,7 @@
       stat_4: "Tech, Social Media, Google Tools e IA (Gemini, Claude)",
       dossier_foot: "<strong>Enfoque actual:</strong> actualización de <em>unal.it</em> y diseño de plataforma online para agencia de viajes (Valedan Tour) · desarrollo de <em>Tilthub.app</em>.",
       tr_eyebrow: "El Valor de la Imagen Web",
-      tr_heading: "Tu cliente te evalúa online antes siquiera de escribirte.",
+      tr_heading: "Tus clientes deciden si confiar en ti online antes de contactarte.",
       tab_before: "Situación habitual",
       tab_after: "Tras el rediseño",
       tr_before_quote: "«En persona el servicio es impecable, pero la web no refleja su verdadero nivel.»",
@@ -410,7 +410,23 @@
     });
   }
 
-  // Real Direct Email Form Submission via FormSubmit AJAX
+  // Brand logo/name click -> smooth scroll to top
+  const brandLockup = document.querySelector(".brand-lockup");
+  if (brandLockup) {
+    brandLockup.addEventListener("click", (e) => {
+      e.preventDefault();
+      if (navLinks && menuBtn) {
+        navLinks.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (window.location.hash) {
+        history.replaceState(null, "", window.location.pathname + window.location.search);
+      }
+    });
+  }
+
+  // Direct Email Form Submission via Vercel API (/api/contact -> Resend)
   const form = document.getElementById("contact-form");
   const feedback = document.getElementById("form-feedback");
   const submitBtn = document.getElementById("btn-submit-form");
