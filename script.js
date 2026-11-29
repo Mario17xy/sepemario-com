@@ -459,32 +459,30 @@
       setFeedback("", "");
 
       try {
-        const res = await fetch("https://formsubmit.co/ajax/sepemario1993@gmail.com", {
+        const res = await fetch("/api/contact", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
             Accept: "application/json"
           },
           body: JSON.stringify({
-            _subject: `Nuova richiesta da sepemario.com — ${name}`,
-            _replyto: email,
-            _template: "table",
-            _captcha: "false",
-            Nome_o_Attivita: name,
-            Email_Cliente: email,
-            Settore: sector,
-            Sito_Web: url,
-            Messaggio: message,
-            Consenso_Privacy: "Accettato (/privacy)"
+            name,
+            email,
+            sector,
+            url,
+            message,
+            privacy_consent: consent,
+            lang: currentLang,
+            _honey: honey
           })
         });
 
         const data = await res.json().catch(() => ({}));
-        if (res.ok && (data.success === "true" || data.success === true || res.status === 200)) {
+        if (res.ok && data.ok) {
           setFeedback(t.msg_sent, "success");
           form.reset();
         } else {
-          throw new Error("FormSubmit rejected");
+          throw new Error(data.error || "Delivery failed");
         }
       } catch (err) {
         setFeedback(t.msg_error, "error");
