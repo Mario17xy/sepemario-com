@@ -110,7 +110,7 @@ module.exports = async function handler(req, res) {
     return res.status(405).json({ error: "Method not allowed" });
   }
 
-  const apiKey = process.env.RESEND_API_KEY;
+  const apiKey = String(process.env.RESEND_API_KEY || "").trim();
   if (!apiKey) {
     console.error("Missing RESEND_API_KEY environment variable");
     return res.status(500).json({ error: "Server email configuration missing" });
@@ -225,7 +225,16 @@ module.exports = async function handler(req, res) {
     if (!notifyRes.ok) {
       const errDetail = await notifyRes.text();
       console.error("Resend notify error:", notifyRes.status, errDetail);
-      return res.status(502).json({ error: "Failed to deliver email" });
+      let detail = "Unknown upstream error";
+      try {
+        const parsed = JSON.parse(errDetail);
+        detail = parsed.message || parsed.name || detail;
+      } catch {}
+      return res.status(502).json({
+        error: "Failed to deliver email",
+        resendStatus: notifyRes.status,
+        detail
+      });
     }
 
     // 2. Send branded confirmation email to client (non-blocking if it fails)
