@@ -364,7 +364,12 @@
       .join("");
   }
 
+  const VALID_LANGS = new Set(["it", "en", "es"]);
+  const LANG_STORAGE_KEY = "ms_preferred_lang";
+  let userPickedLang = false;
+
   function applyLanguage(lang) {
+    if (!VALID_LANGS.has(lang)) return;
     currentLang = lang;
     document.documentElement.lang = lang;
     const t = TRANSLATIONS[lang];
@@ -378,9 +383,62 @@
     renderTransformPanel();
   }
 
+  function detectInitialLanguage() {
+    // 1. Explicit URL parameter (?lang=it|en|es) for direct links & testing
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const urlLang = (params.get("lang") || "").toLowerCase();
+      if (VALID_LANGS.has(urlLang)) {
+        applyLanguage(urlLang);
+        return;
+      }
+    } catch {}
+
+    // 2. Manual preference saved previously by the visitor
+    try {
+      const savedLang = localStorage.getItem(LANG_STORAGE_KEY);
+      if (VALID_LANGS.has(savedLang)) {
+        applyLanguage(savedLang);
+        return;
+      }
+    } catch {}
+
+    // 3. Keep Italian for search engine crawlers so SEO stays canonical
+    if (/bot|crawler|spider|googlebot|bingbot/i.test(navigator.userAgent || "")) {
+      return;
+    }
+
+    // 4. Geo-IP country detection via Vercel serverless endpoint (/api/lang)
+    // Italy -> IT, Spain & Latin America -> ES, Rest of World -> EN
+    fetch("/api/lang", { headers: { Accept: "application/json" } })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!userPickedLang && data && VALID_LANGS.has(data.lang) && data.lang !== currentLang) {
+          applyLanguage(data.lang);
+        }
+      })
+      .catch(() => {
+        // Fallback to browser language if offline / local file preview
+        const navLang = (navigator.language || "").toLowerCase();
+        if (!userPickedLang) {
+          if (navLang.startsWith("es")) applyLanguage("es");
+          else if (!navLang.startsWith("it")) applyLanguage("en");
+        }
+      });
+  }
+
   langBtns.forEach((btn) => {
-    btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+    btn.addEventListener("click", () => {
+      const chosen = btn.dataset.lang;
+      userPickedLang = true;
+      applyLanguage(chosen);
+      try {
+        localStorage.setItem(LANG_STORAGE_KEY, chosen);
+      } catch {}
+    });
   });
+
+  detectInitialLanguage();
 
   tabBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
