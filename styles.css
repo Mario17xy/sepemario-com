@@ -1138,3 +1138,86 @@ button, input, select, textarea {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   GDPR Consent Checkbox, Submit States & Legal Page
+   ========================================================================== */
+
+.consent-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 4px 0 16px;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.consent-row input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  accent-color: var(--accent-royal);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.consent-row a {
+  color: var(--accent-royal);
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+.btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.form-feedback.error {
+  color: #B91C1C;
+  font-weight: 500;
+}
+
+.form-feedback.success {
+  color: #0F766E;
+  font-weight: 600;
+}
+
+.honeypot {
+  position: absolute;
+  left: -9999px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.legal-wrap {
+  max-width: 780px;
+}
+
+.legal-updated {
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+  margin-bottom: 34px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.legal-body h2 {
+  font-family: var(--font-serif);
+  font-size: 1.48rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  margin: 26px 0 8px;
+}
+
+.legal-body p {
+  font-size: 0.94rem;
+  color: var(--ink-secondary);
+  line-height: 1.72;
+}
+
+.legal-body a {
+  color: var(--accent-royal);
+  text-decoration: underline;
+}
