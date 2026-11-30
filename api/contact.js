@@ -214,7 +214,7 @@ module.exports = async function handler(req, res) {
       },
       body: JSON.stringify({
         from: "Mario Sepe Website <contatti@sepemario.com>",
-        to: ["sepemario1993@gmail.com"],
+        to: ["info@sepemario.com"],
         reply_to: email,
         subject: `Nuova richiesta da sepemario.com — ${name}`,
         html: notifyHtml,
@@ -225,16 +225,7 @@ module.exports = async function handler(req, res) {
     if (!notifyRes.ok) {
       const errDetail = await notifyRes.text();
       console.error("Resend notify error:", notifyRes.status, errDetail);
-      let detail = "Unknown upstream error";
-      try {
-        const parsed = JSON.parse(errDetail);
-        detail = parsed.message || parsed.name || detail;
-      } catch {}
-      return res.status(502).json({
-        error: "Failed to deliver email",
-        resendStatus: notifyRes.status,
-        detail
-      });
+      return res.status(502).json({ error: "Failed to deliver email" });
     }
 
     // 2. Send branded confirmation email to client (non-blocking if it fails)
@@ -247,9 +238,9 @@ module.exports = async function handler(req, res) {
           "Content-Type": "application/json"
         },
         body: JSON.stringify({
-          from: "Mario Sepe <contatti@sepemario.com>",
+          from: "Mario Sepe <info@sepemario.com>",
           to: [email],
-          reply_to: "sepemario1993@gmail.com",
+          reply_to: "info@sepemario.com",
           subject: auto.subject,
           html: auto.html,
           text: auto.text

@@ -111,7 +111,7 @@
       err_email: "Inserisci un indirizzo e-mail valido per poterti rispondere.",
       err_privacy: "Spunta la casella sulla Privacy Policy prima di inviare.",
       msg_sent: "Richiesta inviata con successo! Ti risponderò via e-mail al più presto.",
-      msg_error: "Si è verificato un errore temporaneo. Puoi scrivermi direttamente a sepemario1993@gmail.com."
+      msg_error: "Si è verificato un errore temporaneo. Puoi scrivermi direttamente a info@sepemario.com."
     },
     en: {
       nav_services: "Services",
@@ -224,7 +224,7 @@
       err_email: "Please enter a valid email address so I can reply.",
       err_privacy: "Please accept the Privacy Policy before submitting.",
       msg_sent: "Inquiry sent successfully! I will get back to you by email shortly.",
-      msg_error: "Temporary error sending the form. Please email me directly at sepemario1993@gmail.com."
+      msg_error: "Temporary error sending the form. Please email me directly at info@sepemario.com."
     },
     es: {
       nav_services: "Servicios",
@@ -337,7 +337,7 @@
       err_email: "Introduce un correo electrónico válido para poder responderte.",
       err_privacy: "Marca la casilla de Política de Privacidad antes de enviar.",
       msg_sent: "¡Solicitud enviada con éxito! Te responderé por correo electrónico muy pronto.",
-      msg_error: "Error temporal al enviar. Escríbeme directamente a sepemario1993@gmail.com."
+      msg_error: "Error temporal al enviar. Escríbeme directamente a info@sepemario.com."
     }
   };
 
