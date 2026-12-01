@@ -12,13 +12,13 @@
 
   --ink-primary: #0F172A;
   --ink-secondary: #475569;
-  --ink-muted: #64748B;
+  --ink-muted: #4E5C70;
   --ink-on-dark: #F8F5F0;
   --ink-on-dark-muted: #94A3B8;
 
   --accent-royal: #0E4194;
   --accent-royal-hover: #0A3273;
-  --accent-champagne: #A6834B;
+  --accent-champagne: #7A5B29;
   --accent-champagne-light: #C8A97E;
 
   --border-light: rgba(15, 23, 42, 0.10);
@@ -1162,6 +1162,10 @@ button, input, select, textarea {
   cursor: pointer;
 }
 
+.consent-row label {
+  cursor: pointer;
+}
+
 .consent-row a {
   color: var(--accent-royal);
   text-decoration: underline;
@@ -1185,6 +1189,7 @@ button, input, select, textarea {
 }
 
 .honeypot {
+  display: none !important;
   position: absolute;
   left: -9999px;
   opacity: 0;

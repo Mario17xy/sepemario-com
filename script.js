@@ -379,7 +379,11 @@
         el.innerHTML = t[key];
       }
     });
-    langBtns.forEach((b) => b.classList.toggle("active", b.dataset.lang === lang));
+    langBtns.forEach((b) => {
+      const isActive = b.dataset.lang === lang;
+      b.classList.toggle("active", isActive);
+      b.setAttribute("aria-pressed", String(isActive));
+    });
     renderTransformPanel();
   }
 
@@ -440,6 +444,7 @@
 
   detectInitialLanguage();
 
+  const transformPanel = document.getElementById("transform-panel");
   tabBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       currentTab = btn.dataset.tab;
@@ -448,6 +453,9 @@
         b.classList.toggle("active", active);
         b.setAttribute("aria-selected", String(active));
       });
+      if (transformPanel && btn.id) {
+        transformPanel.setAttribute("aria-labelledby", btn.id);
+      }
       renderTransformPanel();
     });
   });
