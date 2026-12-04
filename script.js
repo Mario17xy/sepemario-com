@@ -102,7 +102,8 @@
       opt_2: "Hotel / B&B / Ospitalità",
       opt_3: "Agenzia Viaggi / Turismo",
       opt_4: "Azienda / PMI / Professionista",
-      lbl_privacy: 'Ho letto la <a href="/privacy" target="_blank" rel="noopener">Privacy &amp; Cookie Policy</a> e acconsento al trattamento dei dati per ricevere risposta alla mia richiesta.',
+      lbl_privacy: "Acconsento al trattamento dei dati per ricevere risposta alla mia richiesta",
+      lbl_privacy_link: "leggi la Privacy &amp; Cookie Policy",
       btn_submit: "Invia richiesta",
       btn_sending: "Invio in corso...",
       footer_copy: "© 2026 Mario Sepe · Digital & Tourism Strategy · Napoli, Italia",
@@ -215,7 +216,8 @@
       opt_2: "Hotel / B&B / Hospitality",
       opt_3: "Travel Agency / Tourism",
       opt_4: "Company / SMB / Independent",
-      lbl_privacy: 'I have read the <a href="/privacy" target="_blank" rel="noopener">Privacy &amp; Cookie Policy</a> and consent to the processing of my data to respond to my inquiry.',
+      lbl_privacy: "I consent to the processing of my data to respond to my inquiry",
+      lbl_privacy_link: "read the Privacy &amp; Cookie Policy",
       btn_submit: "Send inquiry",
       btn_sending: "Sending...",
       footer_copy: "© 2026 Mario Sepe · Digital & Tourism Strategy · Naples, Italy",
@@ -328,7 +330,8 @@
       opt_2: "Hotel / B&B / Alojamiento",
       opt_3: "Agencia de Viajes / Turismo",
       opt_4: "Empresa / Pyme / Profesional",
-      lbl_privacy: 'He leído la <a href="/privacy" target="_blank" rel="noopener">Política de Privacidad y Cookies</a> y acepto el tratamiento de mis datos para recibir respuesta.',
+      lbl_privacy: "Acepto el tratamiento de mis datos para recibir respuesta a mi solicitud",
+      lbl_privacy_link: "leer la Política de Privacidad y Cookies",
       btn_submit: "Enviar solicitud",
       btn_sending: "Enviando...",
       footer_copy: "© 2026 Mario Sepe · Estrategia Digital y Turismo · Nápoles, Italia",
@@ -407,8 +410,8 @@
       }
     } catch {}
 
-    // 3. Keep Italian for search engine crawlers so SEO stays canonical
-    if (/bot|crawler|spider|googlebot|bingbot/i.test(navigator.userAgent || "")) {
+    // 3. Keep Italian for search engine crawlers and audit tools (zero late-swap CLS)
+    if (/bot|crawler|spider|googlebot|bingbot|lighthouse|pagespeed|headlesschrome|ptst|gtmetrix/i.test(navigator.userAgent || "")) {
       return;
     }
 

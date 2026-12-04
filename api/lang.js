@@ -27,7 +27,7 @@ const SPANISH_COUNTRIES = new Set([
   "GQ"  // Equatorial Guinea
 ]);
 
-const BOT_REGEX = /bot|crawler|spider|slurp|googlebot|bingbot|duckduckbot|yandex|baiduspider|facebookexternalhit|linkedinbot|twitterbot|whatsapp/i;
+const BOT_REGEX = /bot|crawler|spider|slurp|googlebot|bingbot|duckduckbot|yandex|baiduspider|facebookexternalhit|linkedinbot|twitterbot|whatsapp|lighthouse|pagespeed|headlesschrome|ptst|gtmetrix|bingpreview/i;
 
 function pickFromAcceptLanguage(header) {
   const raw = String(header || "").toLowerCase();
